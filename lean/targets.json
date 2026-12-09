@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-175341-1C1C-The-orthogonal-minimum-of-PQ-Q-P-is-attained-and-equals-1",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $K\\ge1$ and let $P\\in GL_K(\\mathbb R)$. Write $|A|$ for the entrywise absolute value, $\\rho(A)$ for the maximum modulus of the complex eigenvalues of a real matrix $A$, and $M_P(Q)=|PQ|\\,|Q^\\top P^{-1}|$. Then $\\rho(M_P(Q))\\ge1$ for every $Q\\in O(K)$. Moreover, if $q_1,\\dots,q_K$ is the ordered Gram–Schmidt orthonormalization of the rows $p_1,\\dots,p_K$ of $P$ (as vectors in $\\mathbb R^K$) and $Q_*=[q_1\\ \\cdots\\ q_K]$, then $Q_*\\in O(K)$ and $\\rho(M_P(Q_*))=1$. There is also some $Q\\in SO(K)$ with $\\rho(M_P(Q))=1$. Hence $\\min_{Q\\in O(K)}\\rho(M_P(Q))=\\inf_{Q\\in O(K)}\\rho(M_P(Q))=1$, and the minimum is also attained over $SO(K)$.",
+          "title": "The orthogonal minimum of ρ(|PQ||Qᵀ P⁻¹|) is attained and equals 1",
+          "value": "User3 asked whether, for a nonsingular $P$, the spectral radius of $M_P(Q)$ is bounded below by some $\\beta(P)>1$ uniformly over orthogonal $Q$, and what the infimum is. The result shows that no such strict bound exists for any nonsingular $P$, and that the infimum 1 is attained.\n\nThe lower bound comes from the triangle inequality, which gives $M_P(Q)\\ge I$ entrywise, so $K\\le\\operatorname{tr}M_P(Q)\\le K\\rho(M_P(Q))$. For attainment, Gram–Schmidt on the rows of $P$ makes $PQ_*$ lower triangular, so $|PQ_*|$ and $|Q_*^\\top P^{-1}|$ are lower triangular and $M_P(Q_*)$ is lower triangular with unit diagonal, hence has spectral radius 1. For $SO(K)$, flip the sign of a column of $Q_*$ if needed; multiplying $Q$ by a diagonal sign matrix does not change the entrywise absolute values, so $M_P$ is unchanged."
+        },
+        "zh": {
+          "statement": "设 $K\\ge1$，$P\\in GL_K(\\mathbb R)$。记 $|A|$ 为逐项取绝对值，$\\rho(A)$ 为实矩阵 $A$ 的复特征值的最大模，$M_P(Q)=|PQ|\\,|Q^\\top P^{-1}|$。则对每个 $Q\\in O(K)$ 有 $\\rho(M_P(Q))\\ge1$。此外，设 $q_1,\\dots,q_K$ 是 $P$ 的行 $p_1,\\dots,p_K$（视为 $\\mathbb R^K$ 中的向量）按顺序做 Gram–Schmidt 标准正交化的结果，$Q_*=[q_1\\ \\cdots\\ q_K]$，则 $Q_*\\in O(K)$ 且 $\\rho(M_P(Q_*))=1$。同时存在 $Q\\in SO(K)$ 使 $\\rho(M_P(Q))=1$。因此 $\\min_{Q\\in O(K)}\\rho(M_P(Q))=\\inf_{Q\\in O(K)}\\rho(M_P(Q))=1$，且在 $SO(K)$ 上同样可取到最小值。",
+          "title": "$\\rho(|PQ||Q^\\top P^{-1}|)$ 在正交群上的最小值可取到且等于 1",
+          "value": "User3 问：对非奇异矩阵 $P$，$M_P(Q)$ 的谱半径在所有正交矩阵 $Q$ 上是否有一致的下界 $\\beta(P)>1$，以及下确界是多少。该结果表明对任何非奇异 $P$ 都不存在这样的严格下界，且下确界 1 可以取到。\n\n下界来自三角不等式，它给出 $M_P(Q)\\ge I$（逐项），故 $K\\le\\operatorname{tr}M_P(Q)\\le K\\rho(M_P(Q))$。取到性方面，对 $P$ 的行做 Gram–Schmidt 使 $PQ_*$ 为下三角，于是 $|PQ_*|$ 与 $|Q_*^\\top P^{-1}|$ 均为下三角，$M_P(Q_*)$ 是对角元为 1 的下三角矩阵，谱半径为 1。对 $SO(K)$，必要时改变 $Q_*$ 某一列的符号即可；$Q$ 右乘对角符号矩阵不改变逐项绝对值，故 $M_P$ 不变。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "quote_1: bytes 2719..3019 sha256 b30f54cc1067cf6f9aef1ef4ea4a7a3f3bfeb8a838235fabe4301025fa7a81d9; quote_2: bytes 1805..1851 sha256 c953d44fc699fc6448a1cb7fe485a5a8b2e553a5ca7a5b6c66dbd227ef747833",
+        "path": "README.md",
+        "prior_credit": "{\"authors\": [{\"affiliation\": \"ChronoAI Pte Ltd, Singapore\", \"name\": \"Haobo Ma\"}, {\"affiliation\": \"National University of Singapore; ChronoAI Pte Ltd, Singapore\", \"name\": \"Wenlin Zhang\"}], \"concept_doi\": \"10.5281/zenodo.23885983\", \"current_version\": 2, \"doi\": \"10.5281/zenodo.23885984\", \"license\": \"CC-BY-4.0\", \"source\": {\"bytes\": 11203, \"sha256\": \"864a589fac81968f5d9ac782ccee5a312deeed7e1c5fcddb3df23c1048a808fb\", \"url\": \"/api/v1/collected-papers/user3-2026-orthogonal-absolute-product-minimum/files/source?version=2\"}, \"work\": \"user3-2026-orthogonal-absolute-product-minimum\"}",
+        "revision": "a06d87f3c80449600de9bec44ae84be0ba1a6fd1",
+        "sha256": "3eb343b6e5226fccfab667e7dbc84c99741eb791a43cc8f6d4b4758fd270389e"
+      },
+      "state": "preparing",
+      "target_digest": "a51d15c338f13bd562154ddc03bd1d28cd223b3caeb5de35ec1425e714619565"
+    }
+  }
 }
