@@ -24,6 +24,30 @@
           "value": "User3 问：对非奇异矩阵 $P$，$M_P(Q)$ 的谱半径在所有正交矩阵 $Q$ 上是否有一致的下界 $\\beta(P)>1$，以及下确界是多少。该结果表明对任何非奇异 $P$ 都不存在这样的严格下界，且下确界 1 可以取到。\n\n下界来自三角不等式，它给出 $M_P(Q)\\ge I$（逐项），故 $K\\le\\operatorname{tr}M_P(Q)\\le K\\rho(M_P(Q))$。取到性方面，对 $P$ 的行做 Gram–Schmidt 使 $PQ_*$ 为下三角，于是 $|PQ_*|$ 与 $|Q_*^\\top P^{-1}|$ 均为下三角，$M_P(Q_*)$ 是对角元为 1 的下三角矩阵，谱半径为 1。对 $SO(K)$，必要时改变 $Q_*$ 某一列的符号即可；$Q$ 右乘对角符号矩阵不改变逐项绝对值，故 $M_P$ 不变。"
         }
       },
+      "review": {
+        "boundary_cases": "$K=0$ is excluded by the source ($K\\ge1$). $K=1$ is included (then $M_P(Q)=1$ for $Q=\\pm1$; the SO(1) case uses $Q=1$). Equality $\\rho=1$ is attained, not merely approached.",
+        "correspondence": {
+          "conclusion": "$\\min_{Q\\in O(K)}\\rho(M_P(Q))=\\inf_{Q\\in O(K)}\\rho(M_P(Q))=1$, attained at the Gram-Schmidt matrix $Q_*$; the same attained minimum holds over $SO(K)$.",
+          "correspondence": "Theorem 1 (note.tex) states that for K>=1 and P in GL_K(R), min over O(K) of rho(M_P(Q)) equals the infimum and equals 1. It also says the minimum is attained by the matrix whose columns come from ordered Gram-Schmidt on the rows of P, and that the same attained minimum holds over SO(K). The Lean statement has three conjuncts: `∀ Q ∈ orthogonalGroup, (1 : ENNReal) ≤ rhoC (MP P Q)`, `gsQ P ∈ orthogonalGroup ∧ rhoC (MP P (gsQ P)) = 1`, and `∃ Q ∈ specialOrthogonalGroup, rhoC (MP P Q) = 1`. Together they are exactly equivalent to min = inf = 1 with the stated attainers. The lower bound over SO(K) follows from the one over O(K), since SO(K) ⊆ O(K). The definitions are faithful. `MP` is `absMat (P*Q) * absMat (Qᵀ * P⁻¹)`, and `P⁻¹` is the true inverse under `IsUnit P.det`. `rhoC` is `spectralRadius ℂ` of the complexified matrix in the ℂ-algebra `Matrix (Fin K) (Fin K) ℂ`, whose spectrum is the set of complex eigenvalues, so `rhoC` is the source's maximum eigenvalue modulus. `gsQ P i j` is coordinate i of `gramSchmidtNormed ℝ (rows of P) j`, taken in the order of Fin K, so column j is q_j as in the source. Because the rows are independent, Mathlib's projection-based Gram-Schmidt agrees with the source's formula. The hypotheses (K>=1, P invertible) are kept, none are added, and they are satisfiable. The audit-1 omissions (the illustrative examples) are now explicitly addressed in lean_notes as deliberate exclusions, which is acceptable.",
+          "definitions": "$O(K)=\\{Q\\in\\mathbb R^{K\\times K}:Q^\\top Q=QQ^\\top=I\\}$, $SO(K)$ its determinant-one subgroup. $|A|$ is the entrywise absolute value. $\\rho(A)$ is the maximum modulus of the complex eigenvalues of the real matrix $A$. For $P\\in GL_K(\\mathbb R)$, $M_P(Q)=|PQ|\\,|Q^\\top P^{-1}|$. The Gram-Schmidt matrix $Q_*=[q_1\\ \\cdots\\ q_K]$, where $q_1,\\dots,q_K$ is the ordered Gram-Schmidt orthonormalization of the rows $p_1,\\dots,p_K$ of $P$ (as vectors of $\\mathbb R^K$).",
+          "hypotheses": "$K\\ge1$ and $P$ nonsingular ($\\det P\\neq0$).",
+          "reviewer": "site-review-PfTnH3_-_J5LfLyajeVN2VIIS7T6kq4DXfTZhC1bBnc",
+          "scope": "Original curated target direct-dd77b75269562c9a045fea30 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $K\\ge1$ and let $P\\in GL_K(\\mathbb R)$. Write $|A|$ for the entrywise absolute value, $\\rho(A)$ for the maximum modulus of the complex eigenvalues of a real matrix $A$, and $M_P(Q)=|PQ|\\,|Q^\\top P^{-1}|$. Then $\\rho(M_P(Q))\\ge1$ for every $Q\\in O(K)$. Moreover, if $q_1,\\dots,q_K$ is the ordered Gram–Schmidt orthonormalization of the rows $p_1,\\dots,p_K$ of $P$ (as vectors in $\\mathbb R^K$) and $Q_*=[q_1\\ \\cdots\\ q_K]$, then $Q_*\\in O(K)$ and $\\rho(M_P(Q_*))=1$. There is also some $Q\\in SO(K)$ with $\\rho(M_P(Q))=1$. Hence $\\min_{Q\\in O(K)}\\rho(M_P(Q))=\\inf_{Q\\in O(K)}\\rho(M_P(Q))=1$, and the minimum is also attained over $SO(K)$."
+        },
+        "dependencies": "Triangle inequality giving $M_P(Q)\\ge I$ entrywise; trace bound $K\\le\\operatorname{tr}M\\le K\\rho(M)$; Gram-Schmidt / QR of $P^\\top$; spectrum of triangular matrices; invariance under diagonal sign matrices for the SO(K) refinement.",
+        "domains": "$K\\in\\mathbb N$, $K\\ge1$; $P$ a real $K\\times K$ matrix; $Q$ ranges over $O(K)$ (resp. $SO(K)$).",
+        "evidence": {
+          "audit_sha256": "6c7b92b776b3eb6af4b7dda5be73d9be1eec480b9b752dd37915fe8e201ca6fe",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1a07c758279680207dac72583bbac89533f934a9ede8c1592cfd7b82c25f9809"
+        },
+        "nonvacuity": "Any invertible $P$, e.g. the source's rational example $P=\\frac15\\begin{pmatrix}3&4\\\\-1&7\\end{pmatrix}$ with $Q_*=\\frac15\\begin{pmatrix}3&-4\\\\4&3\\end{pmatrix}$, $M_P(Q_*)=\\begin{pmatrix}1&0\\\\2&1\\end{pmatrix}$ and $\\rho(M_P(I))=1+4\\sqrt{21}/25>1$.",
+        "preparer": "site-publication-a06d87f3c80449600de9bec44ae84be0ba1a6fd1",
+        "reviewer": "site-review-PfTnH3_-_J5LfLyajeVN2VIIS7T6kq4DXfTZhC1bBnc",
+        "source_sha256": "3eb343b6e5226fccfab667e7dbc84c99741eb791a43cc8f6d4b4758fd270389e",
+        "target_digest": "a51d15c338f13bd562154ddc03bd1d28cd223b3caeb5de35ec1425e714619565"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "a06d87f3c80449600de9bec44ae84be0ba1a6fd1",
         "sha256": "3eb343b6e5226fccfab667e7dbc84c99741eb791a43cc8f6d4b4758fd270389e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a51d15c338f13bd562154ddc03bd1d28cd223b3caeb5de35ec1425e714619565"
     }
   }
