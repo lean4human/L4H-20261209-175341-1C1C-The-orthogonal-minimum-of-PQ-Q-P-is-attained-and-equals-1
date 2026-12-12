@@ -1,3 +1,4 @@
+-- trureturing-ref: 5f1bb01d92f79c036c93b564d2a7931573620ef4
 import Target
 import D5.S1.Eigenstructure.OrthogonalAbsoluteProductMinimum
 
@@ -8,8 +9,6 @@ The Trureturing module is pinned at `5f1bb01d92f79c036c93b564d2a7931573620ef4`.
 -/
 
 open scoped BigOperators Matrix Matrix.Norms.Operator
-
-namespace OrthogonalAbsoluteProductSolution
 
 open D5.S1.Eigenstructure.OrthogonalAbsoluteProductMinimum
 
@@ -261,7 +260,5 @@ private theorem prove_target : wishpool_target_prop := by
       _ ≤ ENNReal.ofReal (rhoC (MP P Q)).toReal := ENNReal.ofReal_le_ofReal hbound
       _ = rhoC (MP P Q) := ENNReal.ofReal_toReal htop
 
-end OrthogonalAbsoluteProductSolution
-
 theorem wishpool_solution : wishpool_target_prop :=
-  OrthogonalAbsoluteProductSolution.prove_target
+  prove_target
